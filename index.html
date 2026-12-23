@@ -1494,8 +1494,8 @@ const Tut=(()=>{
     const one=S.ind.one.ops.toLowerCase(),mkt=S.mkt,ops=S.depts.ops.emp,month=S.month;
     const plus='[data-act="hire:ops:emp:1"]',held=()=>{const l=document.getElementById('lv-mkt');return !!l&&l.matches(':active');};
     TutorialKit.run([
-      /* the ring marks the low end of the slider: about $10k is a good start, the far end would empty the bank */
-      {text:'Slide Marketing up to about $10k. It brings customers.',at:()=>{const r=document.getElementById('lv-mkt').getBoundingClientRect();return {x:r.left,y:r.top,w:r.width*.44,h:r.height,box:1};},gesture:'dragx',ready:onScreen('#lv-mkt'),done:()=>S.mkt>mkt&&!held()},
+      /* the hand shows the low end of the slider: about $10k is a good start, the far end would empty the bank */
+      {text:'Slide Marketing up to about $10k. It brings customers.',at:()=>{const r=document.getElementById('lv-mkt').getBoundingClientRect();return {x:r.left,y:r.top,w:r.width*.44,h:r.height};},gesture:'dragx',ready:onScreen('#lv-mkt'),done:()=>S.mkt>mkt&&!held()},
       {text:`Press + to hire ${/^[aeiou]/.test(one)?'an':'a'} ${one} to serve them.`,at:plus,ready:onScreen(plus),done:()=>S.depts.ops.emp>ops},
       {text:'Run the month. Then fix what your chief of staff says.',at:'.top .run',ready:onScreen('.top .run'),done:()=>S.month>month}
     ],{replay:!!replay,onDone:skipped=>{if(!skipped&&!S.ev)show('#p-boss');else if(!skipped)window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});}});

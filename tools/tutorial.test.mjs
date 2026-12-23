@@ -6,7 +6,7 @@ export default {
   name: 'Corner Office', root: '.', orient: 'both',
   start: async page => { const b = page.locator('[data-act="start"]'); if (await b.count()) { await b.scrollIntoViewIfNeeded(); await b.click(); } },
   steps: [
-    async (page, t) => { const { r } = await at(page, '#lv-mkt'), v = await page.evaluate(() => +document.getElementById('lv-mkt').value / 100); await t.shot('1b-in-view'); await t.drag(r.x + 10 + (r.width - 20) * v, r.y + r.height / 2, r.x + r.width * .22, r.y + r.height / 2, 700); },
+    async (page, t) => { const { r } = await at(page, '#lv-mkt'), v = await page.evaluate(() => +document.getElementById('lv-mkt').value / 100); await t.shot('1b-in-view'); await t.drag(r.x + 10 + (r.width - 20) * v, r.y + r.height / 2, r.x + r.width * .32, r.y + r.height / 2, 700); },
     async (page, t) => { await page.waitForTimeout(600); await t.shot('2b-in-view'); await tapOn('[data-act="hire:ops:emp:1"]')(page, t); },
     tapOn('.top .run')
   ],
